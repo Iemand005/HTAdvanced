@@ -82,10 +82,16 @@
       try { return sh.RegRead(path(i)); } catch (e) { return null; }
     }
 
-    /**  */
+    /**
+     * @param {number} i 
+     * @param {string} label 
+     * @param {string} value 
+     * @param {string} current 
+     */
     function button(i, label, value, current) {
       return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
     }
+
     function draw() {
       var html = "", i, j, s, v;
       for (i = 0; i < settings.length; i++) {
