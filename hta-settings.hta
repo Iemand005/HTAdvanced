@@ -85,8 +85,8 @@
     /**
      * @param {number} i 
      * @param {string} label 
-     * @param {string | null} value 
-     * @param {string} current 
+     * @param {RegValue} value 
+     * @param {RegValue} current 
      */
     function button(i, label, value, current) {
       return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
