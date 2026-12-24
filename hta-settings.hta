@@ -98,7 +98,8 @@
       for (i = 0; i < settings.length; i++) {
         s = settings[i]; v = read(i);
         html += '<div class="row"><b>' + s[1] + '</b><small>' + s[2] + ' (' + s[0] + ', now: ' + (v === null ? "not set" : v) + ')</small>';
-        for (j = 0; j < s[3].length; j++) html += button(i, s[3][j][0], s[3][j][1], v);
+        var a = s[3][1][0]
+        for (j = 0; j < s[3].length; j++) html += button(i, s[3][j][0].toString(), s[3][j][1], v);
         html += button(i, "Default", null, v) + '</div>';
       }
       var list = document.getElementById("list");
