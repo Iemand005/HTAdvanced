@@ -68,8 +68,16 @@
       ["FEATURE_DISABLE_NAVIGATION_SOUNDS", "Mute navigation click", "On silences the click when a page or frame navigates.", onOff],
       ["FEATURE_MAXCONNECTIONSPERSERVER", "Connections per server", "Parallel HTTP requests to one host.", [["6", 6], ["10", 10], ["16", 16]]]
     ];
-    function path(i) { return BASE + settings[i][0] + "\\mshta.exe"; }
-    function read(i) { try { return sh.RegRead(path(i)); } catch (e) { return null; } }
+    /** 
+     * @param {string} i
+     */
+    function path(i) {
+      return BASE + settings[i][0] + "\\mshta.exe";
+      }
+      
+    function read(i) {
+      try { return sh.RegRead(path(i)); } catch (e) { return null; }
+      }
     function button(i, label, value, current) {
       return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
     }
