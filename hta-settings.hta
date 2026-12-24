@@ -73,11 +73,11 @@
      */
     function path(i) {
       return BASE + settings[i][0] + "\\mshta.exe";
-      }
-      
+    }
+
     function read(i) {
       try { return sh.RegRead(path(i)); } catch (e) { return null; }
-      }
+    }
     function button(i, label, value, current) {
       return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
     }
