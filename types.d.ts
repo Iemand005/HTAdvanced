@@ -1,0 +1,1 @@
+type RegValue = string | number | SafeArray<string> | SafeArray<number>;
