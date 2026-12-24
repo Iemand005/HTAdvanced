@@ -128,7 +128,7 @@
       for (var i = 0; i < settings.length; i++) setValue(i, null);
     }
     function restart() {
-      var app = document.getElementById("app");
+      var app = /** @type {HTMLApplicationElement | null} */(document.getElementById("app"));
       if (!app) return;
       sh.Run("mshta.exe " + app.commandLine);
       window.close();
