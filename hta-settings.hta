@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>HTA hidden settings</title>
+<HTA:APPLICATION ID="app" APPLICATIONNAME="HTA hidden settings" SCROLL="yes" />
+<style>
+body{font:14px "Segoe UI",sans-serif;margin:16px;background:#f3f5f7;color:#17202a}
+h1{font-size:20px;margin:0 0 6px}
+.row{background:#fff;border:1px solid #cbd3db;padding:10px;margin-top:8px}
+small{display:block;color:#52606d;margin:2px 0 8px}
+button{font:14px "Segoe UI";padding:8px 14px;margin:0 6px 0 0;border:1px solid #8795a1;background:#fff}
+button.on{background:#0b5cad;border-color:#0b5cad;color:#fff}
+</style>
+</head>
+<body>
+<h1>HTA hidden settings</h1>
+<div>These apply to every HTA run by your Windows user. Restart to apply changes. Default deletes your per-user value.</div>
+<div id="list"></div>
+<p><button onclick="restart()">Restart this app</button><button onclick="resetAll()">Reset all to default</button></p>
+<script>
+var BASE = "HKCU\\Software\\Microsoft\\Internet Explorer\\Main\\FeatureControl\\";
+var sh = new ActiveXObject("WScript.Shell");
+var onOff = [["On", 1], ["Off", 0]];
+var settings = [
+  ["FEATURE_NINPUT_LEGACYMODE", "Legacy input", "Off gives native touch and pointer events.", onOff],
+  ["FEATURE_BROWSER_EMULATION", "Engine emulation", "Your page’s X-UA-Compatible tag can override this.", [["IE11 edge", 11001], ["IE11", 11000], ["IE9", 9000], ["IE7", 7000]]],
+  ["FEATURE_GPU_RENDERING", "GPU rendering", "Draw with the graphics card.", onOff],
+  ["FEATURE_96DPI_PIXEL", "High DPI pixels", "Scale CSS pixels on high DPI screens.", onOff],
+  ["FEATURE_SPELLCHECKING", "Spell checking", "Underline misspellings in text boxes.", onOff],
+  ["FEATURE_DOMSTORAGE", "DOM storage", "localStorage may still be unavailable for local files.", onOff],
+  ["FEATURE_AJAX_CONNECTIONEVENTS", "Online and offline events", "Fire events when the connection changes.", onOff],
+  ["FEATURE_DISABLE_NAVIGATION_SOUNDS", "Mute navigation click", "On silences the click when a page or frame navigates.", onOff],
+  ["FEATURE_MAXCONNECTIONSPERSERVER", "Connections per server", "Parallel HTTP requests to one host.", [["6", 6], ["10", 10], ["16", 16]]]
+];
+function path(i) { return BASE + settings[i][0] + "\\mshta.exe"; }
+function read(i) { try { return sh.RegRead(path(i)); } catch (e) { return null; } }
+function button(i, label, value, current) {
+  return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
+}
+function draw() {
+  var html = "", i, j, s, v;
+  for (i = 0; i < settings.length; i++) {
+    s = settings[i]; v = read(i);
+    html += '<div class="row"><b>' + s[1] + '</b><small>' + s[2] + ' (' + s[0] + ', now: ' + (v === null ? "not set" : v) + ')</small>';
+    for (j = 0; j < s[3].length; j++) html += button(i, s[3][j][0], s[3][j][1], v);
+    html += button(i, "Default", null, v) + '</div>';
+  }
+  document.getElementById("list").innerHTML = html;
+}
+function write(i, value) {
+  if (value !== null) sh.RegWrite(path(i), value, "REG_DWORD");
+  else if (read(i) !== null) sh.RegDelete(path(i));
+}
+function setValue(i, value) {
+  try { write(i, value); } catch (e) { alert("Registry change failed: " + e.message); }
+  draw();
+}
+function resetAll() {
+  if (!confirm("Delete all of these per-user values for mshta.exe?")) return;
+  for (var i = 0; i < settings.length; i++) setValue(i, null);
+}
+function restart() {
+  sh.Run("mshta.exe " + document.getElementById("app").commandLine);
+  window.close();
+}
+window.resizeTo(720, 800);
+draw();
+</script>
+</body>
+</html>
