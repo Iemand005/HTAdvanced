@@ -69,19 +69,17 @@
       ["FEATURE_MAXCONNECTIONSPERSERVER", "Connections per server", "Parallel HTTP requests to one host.", [["6", 6], ["10", 10], ["16", 16]]]
     ];
     /** 
-     * @param {string} i
+     * @param {number} i
      */
     function path(i) {
       return BASE + settings[i][0] + "\\mshta.exe";
     }
-    /**
- * @typedef {string | number} nig
- */
+    
     /** 
-     * @param {string | number} i
+     * @param {number} i
      */
     function read(i) {
-      try { return sh.RegRead(path(i.toString())); } catch (e) { return null; }
+      try { return sh.RegRead(path(i)); } catch (e) { return null; }
     }
     function button(i, label, value, current) {
       return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
