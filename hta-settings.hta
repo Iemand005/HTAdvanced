@@ -81,6 +81,10 @@
     function read(i) {
       try { return sh.RegRead(path(i)); } catch (e) { return null; }
     }
+
+    /** 
+     * 
+     */
     function button(i, label, value, current) {
       return '<button class="' + (value === current ? "on" : "") + '" onclick="setValue(' + i + ',' + value + ')">' + label + '</button>';
     }
@@ -92,7 +96,8 @@
         for (j = 0; j < s[3].length; j++) html += button(i, s[3][j][0], s[3][j][1], v);
         html += button(i, "Default", null, v) + '</div>';
       }
-      document.getElementById("list").innerHTML = html;
+      var list = document.getElementById("list");
+      if (list) list.innerHTML = html;
     }
     function write(i, value) {
       if (value !== null) sh.RegWrite(path(i), value, "REG_DWORD");
