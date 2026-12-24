@@ -104,10 +104,20 @@
       var list = document.getElementById("list");
       if (list) list.innerHTML = html;
     }
+
+    /**
+     * @param {number} i
+     * @param {RegValue} [value]
+     */
     function write(i, value) {
-      if (value !== null) sh.RegWrite(path(i), value, "REG_DWORD");
+      if (typeof value !== "undefined") sh.RegWrite(path(i), value, "REG_DWORD");
       else if (read(i) !== null) sh.RegDelete(path(i));
     }
+
+    /**
+     * @param {number} i
+     * @param {RegValue | null} value
+     */
     function setValue(i, value) {
       try { write(i, value); } catch (e) { alert("Registry change failed: " + e.message); }
       draw();
