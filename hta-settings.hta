@@ -58,7 +58,7 @@
 		var BASE = "HKCU\\Software\\Microsoft\\Internet Explorer\\Main\\FeatureControl\\";
 		var sh = new ActiveXObject("WScript.Shell");
 		var onOff = [["On", 1], ["Off", 0]];
-		// /** @type {string[]} */
+		/** @type {(string | (string | number)[][])[][]} */
 		var settings = [
 			["FEATURE_NINPUT_LEGACYMODE", "Legacy input", "Off gives native touch and pointer events.", onOff],
 			["FEATURE_BROWSER_EMULATION", "Engine emulation", "Your page’s X-UA-Compatible tag can override this.", [["IE11 edge", 11001], ["IE11", 11000], ["IE9", 9000], ["IE7", 7000]]],
