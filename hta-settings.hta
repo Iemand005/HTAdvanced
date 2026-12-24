@@ -54,6 +54,7 @@
   <div id="list"></div>
   <p><button onclick="restart()">Restart this app</button><button onclick="resetAll()">Reset all to default</button></p>
   <script>
+    /// <reference path="./types.d.ts" />
     var BASE = "HKCU\\Software\\Microsoft\\Internet Explorer\\Main\\FeatureControl\\";
     var sh = new ActiveXObject("WScript.Shell");
     var onOff = [["On", 1], ["Off", 0]];
