@@ -107,10 +107,10 @@
 
     /**
      * @param {number} i
-     * @param {RegValue} [value]
+     * @param {RegValue | null} value
      */
     function write(i, value) {
-      if (typeof value !== "undefined") sh.RegWrite(path(i), value, "REG_DWORD");
+      if (value !== null) sh.RegWrite(path(i), value, "REG_DWORD");
       else if (read(i) !== null) sh.RegDelete(path(i));
     }
 
