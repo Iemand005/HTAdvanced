@@ -58,7 +58,8 @@
 		var BASE = "HKCU\\Software\\Microsoft\\Internet Explorer\\Main\\FeatureControl\\";
 		var sh = new ActiveXObject("WScript.Shell");
 		var onOff = [["On", 1], ["Off", 0]];
-		var settings = /** @type {const} */([
+		// /** @type {string[]} */
+		var settings = [
 			["FEATURE_NINPUT_LEGACYMODE", "Legacy input", "Off gives native touch and pointer events.", onOff],
 			["FEATURE_BROWSER_EMULATION", "Engine emulation", "Your page’s X-UA-Compatible tag can override this.", [["IE11 edge", 11001], ["IE11", 11000], ["IE9", 9000], ["IE7", 7000]]],
 			["FEATURE_GPU_RENDERING", "GPU rendering", "Draw with the graphics card.", onOff],
@@ -68,7 +69,7 @@
 			["FEATURE_AJAX_CONNECTIONEVENTS", "Online and offline events", "Fire events when the connection changes.", onOff],
 			["FEATURE_DISABLE_NAVIGATION_SOUNDS", "Mute navigation click", "On silences the click when a page or frame navigates.", onOff],
 			["FEATURE_MAXCONNECTIONSPERSERVER", "Connections per server", "Parallel HTTP requests to one host.", [["6", 6], ["10", 10], ["16", 16]]]
-		]);
+		];
 		/** 
 		 * @param {number} i
 		 */
